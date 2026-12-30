@@ -1,0 +1,52 @@
+---
+import type { Client } from '../data/clients';
+
+interface Props {
+  client: Client;
+}
+
+const { client } = Astro.props;
+const hasValidLink = Boolean(
+  client.link &&
+    client.link.trim() !== '' &&
+    client.link.trim() !== '#' &&
+    !client.link.includes('work-single.html')
+);
+---
+<div
+  class:list={['works-col col-xs-12 col-sm-12 col-md-12 col-lg-12', client.filters]}
+  data-slug={client.slug}
+>
+  <div class="works-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+    <div class="image">
+      <div class="img">
+        {hasValidLink ? (
+          <a href={client.link}>
+            <img decoding="async" src={client.logo} alt={client.logoAlt} />
+            <span class="overlay"></span>
+          </a>
+        ) : (
+          <div class="img-static">
+            <img decoding="async" src={client.logo} alt={client.logoAlt} />
+            <span class="overlay"></span>
+          </div>
+        )}
+      </div>
+    </div>
+    <div class="desc">
+      <span class="category">{client.category}</span>
+      <h5 class="name">
+        {hasValidLink ? (
+          <a href={client.link}>{client.name}</a>
+        ) : (
+          <span>{client.name}</span>
+        )}
+      </h5>
+      <div class="text">
+        <p>{client.details.map((line) => (<Fragment>{line}<br />
+        </Fragment>))}</p>
+      </div>
+    </div>
+    <!-- <div class="bg-img" style="background-image: url(/assets/images/pat-2.png);"></div> -->
+  </div>
+</div>

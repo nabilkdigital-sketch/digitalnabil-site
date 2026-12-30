@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CLIENT_COUNT_LABEL } from '../data/siteStats';
+
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': 'https://digitalnabil.com/about#page',
+  url: 'https://digitalnabil.com/about',
+  name: 'About Muhammed Nabil',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': 'https://digitalnabil.com/#person',
+    name: 'Muhammed Nabil',
+    url: 'https://digitalnabil.com/',
+    image: 'https://digitalnabil.com/assets/images/nabil.jpg',
+    jobTitle: 'Performance Marketer and Media Buyer',
+    description:
+      'Performance marketer and media buyer based in Kozhikode, Kerala, working in D2C e-commerce, lead generation, conversion tracking and ad account audits.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Kozhikode',
+      addressRegion: 'Kerala',
+      addressCountry: 'IN',
+    },
+    worksFor: {
+      '@type': 'Organization',
+      name: 'UPILA',
+    },
+    knowsAbout: [
+      'Performance marketing',
+      'Media buying',
+      'D2C e-commerce marketing',
+      'Lead generation',
+      'Conversion tracking',
+      'Ad account audits',
+      'Google Ads',
+      'Meta Ads',
+      'Google Tag Manager',
+      'Google Analytics 4',
+      'Shopify analytics',
+    ],
+    sameAs: ['https://www.linkedin.com/in/muhammed-nabil-digital/'],
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What does Muhammed Nabil specialise in?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'D2C e-commerce and lead generation through paid media, supported by conversion tracking, GA4, GTM, Shopify insights and ad account audits.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Which ad platforms has he worked with?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Meta, Google, LinkedIn, TikTok, Snapchat, Apple Ads and Microsoft (Bing) Ads.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Where is he based?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Kozhikode, Kerala, India, working across India, GCC, the USA, Europe, Switzerland and New Zealand.',
+      },
+    },
+  ],
+};
+
+const monthlySkincareRows = [
+  { month: 'March 2026', cost: '₹60,582.15', metaRev: '₹2,77,706.67', roas: '4.58', sales: '₹3,77,819', orders: '511', roi: '6.24', ret: '5.80%' },
+  { month: 'April 2026', cost: '₹70,181.18', metaRev: '₹3,13,143.83', roas: '4.46', sales: '₹3,90,705', orders: '540', roi: '5.57', ret: '10.00%' },
+  { month: 'May 2026', cost: '₹83,500.75', metaRev: '₹7,92,593.56', roas: '9.49', sales: '₹8,56,632', orders: '1,096', roi: '10.26', ret: '11.14%' },
+  { month: 'June 2026', cost: '₹1,14,805.75', metaRev: '₹9,20,390.98', roas: '8.02', sales: '₹8,78,057', orders: '1,214', roi: '7.65', ret: '16.95%' },
+  { month: 'July 2026', cost: '₹1,26,709.73', metaRev: '₹9,92,630.83', roas: '7.83', sales: '₹10,43,332', orders: '1,299', roi: '8.23', ret: '8.68%' },
+  { month: 'August 2026', cost: '₹1,74,981.11', metaRev: '₹13,43,646.95', roas: '7.68', sales: '₹13,00,294', orders: '1,713', roi: '7.43', ret: '13.29%' },
+  { month: 'September 2026', cost: '₹1,58,964.32', metaRev: '₹11,57,318.93', roas: '7.28', sales: '₹12,61,185', orders: '1,571', roi: '7.93', ret: '7.32%' },
+  { month: 'October 2026', cost: '₹1,88,990.78', metaRev: '₹11,11,759.66', roas: '5.88', sales: '₹12,27,787', orders: '1,473', roi: '6.50', ret: '6.73%' },
+];
+---
+
+<BaseLayout
+  title="Muhammed Nabil | Performance Marketer & Media Buyer in Kerala"
+  description="Muhammed Nabil is a performance marketer and media buyer from Kozhikode, Kerala, working in D2C e-commerce, lead generation, tracking and audits."
+  canonical="https://digitalnabil.com/about"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <section class="lui-section lui-gradient-bottom" id="about-section">
+    <div class="container">
+      <div class="m-titles align-center">
+        <h1 class="m-title splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+          <span> About Muhammed Nabil </span>
+        </h1>
+        <div class="m-subtitle splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+          <span><b>Performance Marketer &amp; Media Buyer</b></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-10 offset-md-1">
+          <p>
+            Muhammed Nabil is a performance marketer and media buyer based in Kozhikode, Kerala, India, with 7+ years in digital marketing. He works mainly on D2C e-commerce and lead generation, along with conversion tracking and ad account audits. He is currently a PPC Analyst at UPILA, and his work is growing towards growth marketing, with one aim: increasing revenue.
+          </p>
+          <p>
+            He has worked with markets including India, the UAE and wider GCC, the USA, Europe, Switzerland and New Zealand.
+          </p>
+
+          <h2>What I work on</h2>
+          <ul>
+            <li><strong>D2C e-commerce:</strong> paid acquisition, creative testing and scaling.</li>
+            <li><strong>Lead generation:</strong> campaigns planned around enquiry quality and sales.</li>
+            <li><strong>Tracking and audits:</strong> finding where money is leaking and where the opportunities are.</li>
+            <li><strong>Growth:</strong> landing page testing, conversion rate optimisation, funnel analysis and WhatsApp retention ideas.</li>
+          </ul>
+          <p>
+            I have also run awareness campaigns, with monthly budgets of around ₹2 crore. For lead generation, the highest monthly spend I have handled for one client is about ₹2.5 crore.
+          </p>
+
+          <h2>How I work</h2>
+          <ol>
+            <li><strong>Audit first:</strong> store analytics, tracking and each ad platform, looking at locations, traffic sources and segments.</li>
+            <li><strong>Report:</strong> where money is being wasted and where growth is possible.</li>
+            <li><strong>Fix tracking</strong> before scaling.</li>
+            <li><strong>Plan the media</strong>, then launch and manage campaigns.</li>
+          </ol>
+
+          <h2>Selected results</h2>
+          <h3>Skincare D2C brand, India (March to October 2026)</h3>
+          <p>
+            Scaled on Meta Ads. In May, a winning video found among many UGC creatives helped us scale.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Monthly figure</th>
+                  <th>March 2026</th>
+                  <th>October 2026</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Meta ad spend</td>
+                  <td>₹60,582</td>
+                  <td>₹1,88,991</td>
+                </tr>
+                <tr>
+                  <td>Shopify total sales</td>
+                  <td>₹3,77,819</td>
+                  <td>₹12,27,787</td>
+                </tr>
+                <tr>
+                  <td>Shopify orders</td>
+                  <td>511</td>
+                  <td>1,473</td>
+                </tr>
+                <tr>
+                  <td>Meta-reported ROAS</td>
+                  <td>4.58</td>
+                  <td>5.88</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Across the eight months, Meta-reported ROAS was 7.06. Shopify figures cover the whole store, not only ad-driven sales.
+          </p>
+
+          <details style="margin: 16px 0 28px; padding: 14px 18px; border: 1px solid rgba(128,128,128,0.25); border-radius: 10px;">
+            <summary style="cursor: pointer; font-weight: 600;">
+              View full 8-month Meta &amp; Shopify breakdown (Mar–Oct 2026)
+            </summary>
+            <div class="table-responsive" style="margin-top: 12px;">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Meta Cost</th>
+                    <th>Meta Revenue</th>
+                    <th>Meta ROAS</th>
+                    <th>Shopify Sales</th>
+                    <th>Orders</th>
+                    <th>Shopify ROI</th>
+                    <th>Return %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {monthlySkincareRows.map((r) => (
+                    <tr>
+                      <td>{r.month}</td>
+                      <td>{r.cost}</td>
+                      <td>{r.metaRev}</td>
+                      <td>{r.roas}</td>
+                      <td>{r.sales}</td>
+                      <td>{r.orders}</td>
+                      <td>{r.roi}</td>
+                      <td>{r.ret}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <h3>Automobile dealer, Kerala (festive season)</h3>
+          <p>
+            The dealer recorded and delivered 1,900+ bookings during the campaign period. These are total bookings: the CRM could not show how many came from ads.
+          </p>
+          <p>
+            Browse more campaign breakdowns on <a href="/clients">Client Cases ({CLIENT_COUNT_LABEL})</a>.
+          </p>
+
+          <h2>Platforms and tools</h2>
+          <ul>
+            <li><strong>Ads:</strong> Meta, Google, LinkedIn, TikTok, Snapchat, Apple Ads, Microsoft (Bing) Ads</li>
+            <li><strong>Tracking:</strong> Google Tag Manager, GA4, Meta Pixel, Conversions API (Shopify), Enhanced Conversions, offline conversion import (with developer support)</li>
+            <li><strong>Reporting:</strong> Looker Studio and Google Sheets dashboards that bring Meta, Google Ads and Shopify data together</li>
+            <li><strong>CRM:</strong> HubSpot, Zoho Bigin, GoHighLevel, custom CRMs</li>
+            <li><strong>AI:</strong> Claude, ChatGPT and Gemini, including for reporting automation</li>
+          </ul>
+
+          <h2>Career</h2>
+          <ul>
+            <li><strong>PPC Analyst</strong>, UPILA (October 2024 to present)</li>
+            <li><strong>Digital Media Buyer</strong>, Jon East Digital Media, Dubai (January to October 2024)</li>
+            <li><strong>Team Lead, Digital Marketing</strong>, QUBIX Integrated Media Services (Viral Mafia) (October 2021 to November 2023)</li>
+            <li><strong>Digital Marketing Executive</strong>, Febno Technologies (June 2020 to October 2021)</li>
+            <li><strong>SEO Trainee</strong>, 360 Edukraft (October to December 2019)</li>
+          </ul>
+
+          <h2>Common questions</h2>
+          <h3>What does Muhammed Nabil specialise in?</h3>
+          <p>
+            D2C e-commerce and lead generation through paid media, supported by tracking and account audits.
+          </p>
+          <h3>Which ad platforms has he worked with?</h3>
+          <p>
+            Meta, Google, LinkedIn, TikTok, Snapchat, Apple Ads and Microsoft Ads.
+          </p>
+          <h3>Where is he based?</h3>
+          <p>
+            Kozhikode, Kerala, India.
+          </p>
+
+          <h2>Get in touch</h2>
+          <p>
+            Have a question about your tracking, ad account or growth plan? Message me on{' '}
+            <a href="https://wa.me/919074784779" target="_blank" rel="noopener noreferrer">WhatsApp</a> or connect on{' '}
+            <a href="https://www.linkedin.com/in/muhammed-nabil-digital/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    /* About page tables — dark/light mode visibility fix */
+    #about-section .table-responsive {
+      border-radius: 12px;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      margin: 16px 0;
+    }
+
+    #about-section .table {
+      margin-bottom: 0;
+      background-color: transparent !important;
+      --bs-table-bg: transparent;
+      --bs-table-color: #1a1a1a;
+    }
+
+    #about-section .table th,
+    #about-section .table td {
+      color: #1a1a1a !important;
+      background-color: transparent !important;
+      border-color: rgba(0, 0, 0, 0.14) !important;
+      padding: 12px 14px;
+    }
+
+    body.dark-skin #about-section .table,
+    html.dark #about-section .table,
+    .dark #about-section .table {
+      --bs-table-color: #f4f4f5;
+      color: #f4f4f5 !important;
+    }
+
+    body.dark-skin #about-section .table th,
+    body.dark-skin #about-section .table td,
+    html.dark #about-section .table th,
+    html.dark #about-section .table td,
+    .dark #about-section .table th,
+    .dark #about-section .table td {
+      color: #f4f4f5 !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+
+    body.dark-skin #about-section .table thead th,
+    html.dark #about-section .table thead th,
+    .dark #about-section .table thead th {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+    }
+  </style>
+</BaseLayout>

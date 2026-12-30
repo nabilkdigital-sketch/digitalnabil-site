@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClientCard from '../components/ClientCard.astro';
+import { clients } from '../data/clients';
+import { CLIENT_COUNT_LABEL } from '../data/siteStats';
+---
+<BaseLayout
+  title={`${CLIENT_COUNT_LABEL} Client Case Studies — Google Ads & Meta Ads Results | Muhammed Nabil`}
+  description={`Detailed results from ${CLIENT_COUNT_LABEL} performance marketing campaigns managed by Muhammed Nabil across e-commerce, lead generation, and B2B brands using Google Ads, Meta Ads, and GA4.`}
+  canonical="https://digitalnabil.com/clients"
+>
+      <!-- Section - Works -->
+			<section class="lui-section lui-gradient-bottom works-section-page" id="works-section">
+
+        <!-- Heading -->
+        <div class="lui-heading">
+          <div class="container">
+
+            <div class="m-titles align-center">
+  <h1 class="m-title splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+    <span> Portfolio </span>
+  </h1>
+ <div class="m-subtitle splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+  <span style="font-size: 30px; font-weight: 700; margin-right: 6px;">{CLIENT_COUNT_LABEL}</span>
+  <span><b>Client Cases</b></span>
+</div>
+</div>
+
+          </div>
+				</div>
+
+        <!-- Works -->
+				<div class="v-line v-line-right">
+          <div class="container">
+
+            <div class="works-box">
+              <div class="works-items works-masonry-items row">
+
+                {clients.filter((client) => !client.hidden).map((client) => <ClientCard client={client} />)}
+
+              </div>
+
+            </div>
+
+            <div class="lui-bgtitle">
+              <span> Portfolio </span>
+            </div>
+
+					</div>
+				</div>
+
+      </section>
+</BaseLayout>

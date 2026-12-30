@@ -1,0 +1,744 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClientCard from '../components/ClientCard.astro';
+import { featuredClients } from '../data/clients';
+import { CLIENT_COUNT_LABEL, EXPERIENCE_LABEL, CAREER_START_DATE } from '../data/siteStats';
+---
+<BaseLayout isHome caveat>
+      <!-- Section - Hero Started -->
+      <section class="lui-section lui-section-hero lui-gradient-top" id="started-section">
+        <div class="container">
+
+          <!-- Hero Started -->
+          <div class="lui-started v-line v-line-left">
+            <div class="section hero-started">
+              <div class="content scrolla-element-anim-1 scroll-animate" data-animate="active">
+                <div class="titles">
+                  <!-- <div class="lui-subtitle">
+    								<span> Hello, <b>my name is</b>
+    								</span>
+    							</div> -->
+                  <h1 class="title splitting-text-anim-1 scroll-animate" data-splitting="chars" data-animate="active">
+                    <span>
+                      <b>Muhammed</b> Nabil </span>
+                  </h1>
+                  <div class="label lui-subtitle"> I am <strong>Digital Marketer</strong>
+                  </div>
+                </div>
+                <div class="info-list">
+                  <ul>
+                    <li>
+  <span class="num">
+    <span class="js-experience-years" data-start={CAREER_START_DATE}>{EXPERIENCE_LABEL}</span>
+  </span>
+  <span class="value">Years of <strong>Experience</strong></span>
+</li>
+                    <li>
+  <span class="num">{CLIENT_COUNT_LABEL}</span>
+  <span class="value">Completed <strong>Projects</strong></span>
+</li>
+                  </ul>
+                </div>
+                <div class="description">
+                  <div>
+                    <p>Visit my portfolio website to see examples of my work and learn more about <br> how I can help
+                      your business succeed online.
+                    </p>
+                  </div>
+                  <div class="social-links">
+                    <a target="_blank" rel="nofollow" href="https://www.linkedin.com/in/muhammed-nabil-digital/">
+                      <i aria-hidden="true" class="fab fa-linkedin"></i>
+                    </a>
+                    <a target="_blank" rel="nofollow" href="https://www.facebook.com/mnabil.kalathummarath">
+                      <i aria-hidden="true" class="fab fa-facebook"></i>
+                    </a>
+                    <a target="_blank" rel="nofollow" href="https://www.instagram.com/n_a_b_u__/">
+                      <i aria-hidden="true" class="fab fa-instagram"></i>
+                    </a>
+                  </div>
+                </div>
+                <div class="bts">
+                  <a target="_blank" href="/assets/resume.pdf" class="btn">
+                    <span>Download CV</span>
+                  </a>
+                  <a href="#skills-section" class="btn-lnk"> My Skills </a>
+                </div>
+              </div>
+              <div class="slide scrolla-element-anim-1 scroll-animate" data-animate="active">
+  <img decoding="async" src="/assets/images/nabil-slider.png" alt="Muhammed Nabil — Performance Marketing Manager">
+  <span class="circle circle-1"></span>
+  <span class="circle img-1" style="background-image: url(/assets/images/pat-1.png);"></span>
+  <span class="circle img-2" style="background-image: url(/assets/images/pat-2.png);"></span>
+  <span class="circle img-3" style="background-image: url(/assets/images/pat-2.png);"></span>
+</div>
+            </div>
+            <div class="lui-bgtitle">
+              <span> Digital Marketer </span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section - Works -->
+      <section class="lui-section lui-gradient-bottom" id="works-section">
+
+        <!-- Heading -->
+        <div class="lui-heading">
+          <div class="container">
+
+            <div class="m-titles align-center">
+              <h2 class="m-title splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> Portfolio </span>
+              </h2>
+              <div class="m-subtitle splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> my <b>Cases</b>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Works -->
+        <div class="v-line v-line-right">
+          <div class="container">
+
+            <div class="works-box">
+              <!-- <div class="filter-links scrolla-element-anim-1 scroll-animate" data-animate="active">
+                <a href="#" class="lui-subtitle active" data-href=".works-col"> All </a>
+                <a href="#" class="lui-subtitle" data-href=".sorting-automobile"> Automobile</a>
+                <a href="#" class="lui-subtitle" data-href=".sorting-Retail"> Retail</a>
+                <a href="#" class="lui-subtitle" data-href=".sorting-Matrimony"> Matrimony </a>
+                <a href="#" class="lui-subtitle" data-href=".sorting-Education"> Education </a>
+                <a href="#" class="lui-subtitle" data-href=".sorting-ECommerce">E Commerce </a>
+                <a href="#" class="lui-subtitle" data-href=".sorting-Housing"> Housing & Construction</a>
+                
+              </div> -->
+              <div class="works-items works-masonry-items row">
+
+                {featuredClients.map((client) => <ClientCard client={client} />)}
+
+                <div class="col-12 text-center btn-clients">
+                 <div class="bts">
+  <a href="/clients" class="btn">
+    <span>View All {CLIENT_COUNT_LABEL} Clients</span>
+  </a>
+</div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="lui-bgtitle">
+              <span> Portfolio </span>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Section - Skills -->
+      <section class="lui-section lui-gradient-center" id="skills-section">
+
+        <!-- Heading -->
+        <div class="lui-heading">
+          <div class="container">
+
+            <div class="m-titles align-center">
+              <h2 class="m-title splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> Professional Skills </span>
+              </h2>
+              <div class="m-subtitle splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> my <b>Talent</b> </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="v-line v-line-left">
+          <div class="container">
+
+            <div class="row">
+              <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+
+                <div class="skills-items">
+                  <div class="skills-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <h6 class="name">
+                      <span> Lead Generation </span>
+                    </h6>
+                    <div class="text">
+                      <div>
+                        <p>Maximise ROI and drive results with expert Google Ads management. Skilled in keyword
+                          research, ad creation, and bid optimization.</p>
+                      </div>
+                    </div>
+                    <div class="dots">
+                      <div class="dot" style="width: 93%;">
+                        <span></span>
+                      </div>
+                    </div>
+                    <!-- <div class="value">
+                      <span class="num">85 <span></span>
+                      </span>
+                    </div> -->
+                  </div>
+                  <div class="skills-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <h6 class="name">
+                      <span> Branding </span>
+                    </h6>
+                    <div class="text">
+                      <div>
+                        <p>Drive growth and revenue with expert Facebook & Instagram Ads management. Skilled in ad
+                          targeting, optimization, and reporting.</p>
+                      </div>
+                    </div>
+                    <div class="dots">
+                      <div class="dot" style="width: 93%;">
+                        <span></span>
+                      </div>
+                    </div>
+                    <!-- <div class="value">
+                      <span class="num">75 
+                        <span>%</span>
+                      </span>
+                    </div> -->
+                  </div>
+                </div>
+
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+
+                <div class="skills-items">
+                  <div class="skills-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <h6 class="name">
+                      <span> Ecommerce Marketing </span>
+                    </h6>
+                    <div class="text">
+                      <div>
+                        <p>Drive growth and revenue with expert marketing strategies. Skilled in audience research,
+                          segmentation, and campaign optimization.</p>
+                      </div>
+                    </div>
+                    <div class="dots">
+                      <div class="dot" style="width: 93%;">
+                        <span></span>
+                      </div>
+                    </div>
+                    <!-- <div class="value">
+                      <span class="num">75 <span>%</span>
+                      </span>
+                    </div> -->
+                  </div>
+                  <div class="skills-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <h6 class="name">
+                      <span> Website Conversion </span>
+                    </h6>
+                    <div class="text">
+                      <div>
+                        <p>Drive growth and ROI with expert data-driven marketing. Skilled in analytics, reporting, and
+                          optimization.</p>
+                      </div>
+                    </div>
+                    <div class="dots">
+                      <div class="dot" style="width: 93%;">
+                        <span></span>
+                      </div>
+                    </div>
+                    <!-- <div class="value">
+                      <span class="num">70 <span>%</span>
+                      </span>
+                    </div> -->
+                  </div>
+                </div>
+
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+
+                <div class="skills-items">
+                  <div class="skills-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <h6 class="name">
+                      <span> WordPress </span>
+                    </h6>
+                    <div class="text">
+                      <div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                      </div>
+                    </div>
+                    <div class="dots">
+                      <div class="dot" style="width: 90%;">
+                        <span></span>
+                      </div>
+                    </div>
+                    <div class="value">
+                      <span class="num">90 <span>%</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="skills-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <h6 class="name">
+                      <span> Adobe XD </span>
+                    </h6>
+                    <div class="text">
+                      <div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                      </div>
+                    </div>
+                    <div class="dots">
+                      <div class="dot" style="width: 80%;">
+                        <span></span>
+                      </div>
+                    </div>
+                    <div class="value">
+                      <span class="num">80 <span>%</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+              </div> -->
+            </div>
+
+            <div class="lui-bgtitle">
+              <span> Skills </span>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Section - Resume -->
+      <section class="lui-section lui-gradient-center" id="resume-section">
+
+        <!-- Heading -->
+        <div class="lui-heading">
+          <div class="container">
+
+            <div class="m-titles align-center">
+              <h2 class="m-title splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> Experience </span>
+              </h2>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="v-line v-line-left">
+          <div class="container">
+
+            <div class="row">
+
+              <!-- Left Column -->
+              <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+
+                <div class="history-items">
+                  <div class="history-item lui-collapse-item opened scrolla-element-anim-1 scroll-animate"
+                    data-animate="active">
+                    <h6 class="name lui-collapse-btn active">
+                      <span> UPILA </span>
+                    </h6>
+                    <div class="history-content">
+                      <div class="subname">
+                        <span>PPC Analyst</span>
+                      </div>
+                      <div class="date lui-subtitle">
+                        <span> Oct 2024 - Present </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="history-items">
+                  <div class="history-item lui-collapse-item opened scrolla-element-anim-1 scroll-animate"
+                    data-animate="active">
+                    <h6 class="name lui-collapse-btn active">
+                      <span> QUBIX Integrated Media Services Pvt.Ltd (Viral Mafia) </span>
+                    </h6>
+                    <div class="history-content">
+                      <div class="subname">
+                        <span> Team Lead - Digital Marketing </span>
+                      </div>
+                      <div class="date lui-subtitle">
+                        <span>Oct 2021 - Nov 2023 - 2.2 years</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="history-items">
+                  <div class="history-item lui-collapse-item opened scrolla-element-anim-1 scroll-animate"
+                    data-animate="active">
+                    <h6 class="name lui-collapse-btn active">
+                      <span> 360 Edukraft </span>
+                    </h6>
+                    <div class="history-content">
+                      <div class="subname">
+                        <span>SEO Trainee</span>
+                      </div>
+                      <div class="date lui-subtitle">
+                        <span> Oct 2019 - Dec 2019 - 3 mos </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Right Column -->
+              <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+
+                <div class="history-items">
+                  <div class="history-item lui-collapse-item opened scrolla-element-anim-1 scroll-animate"
+                    data-animate="active">
+                    <h6 class="name lui-collapse-btn active">
+                      <span> Jon East Digital Media, Dubai </span>
+                    </h6>
+                    <div class="history-content">
+                      <div class="subname">
+                        <span>Digital Media Buyer</span>
+                      </div>
+                      <div class="date lui-subtitle">
+                        <span> Jan 2024 - Oct 2024 - 10 mos </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="history-items">
+                  <div class="history-item lui-collapse-item opened scrolla-element-anim-1 scroll-animate"
+                    data-animate="active">
+                    <h6 class="name lui-collapse-btn active">
+                      <span> Febno Technologies </span>
+                    </h6>
+                    <div class="history-content">
+                      <div class="subname">
+                        <span>Digital Marketing Executive</span>
+                      </div>
+                      <div class="date lui-subtitle">
+                        <span> Jun 2020 - Oct 2021 - 1.5 years </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="lui-bgtitle">
+              <span> History </span>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Section - Certification -->
+
+
+
+      <section class="lui-section lui-gradient-center" id="certification-section">
+
+        <!-- Heading -->
+        <div class="lui-heading">
+          <div class="container">
+
+            <div class="m-titles align-center">
+              <h2 class="m-title splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> Certification </span>
+              </h2>
+            </div>
+
+            <div class="row">
+              <div class="col-xxl-12">
+                <div class="brand__slider swiper-container">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/01.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/02.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/03.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/04.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/02.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/05.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/06.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/07.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/08.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/09.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/10.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/11.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/12.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/13.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/14.jpg" alt="">
+                      </div>
+                    </div>
+                    <div class="swiper-slide">
+                      <div class="brand__item">
+                        <img src="/assets/images/certificates/15.jpg" alt="">
+                      </div>
+                    </div>
+
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+
+      </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <!-- Section - Services -->
+      <section class="lui-section lui-gradient-center" id="services-section">
+
+        <!-- Heading -->
+        <div class="lui-heading">
+          <div class="container">
+
+            <div class="m-titles align-center">
+              <h2 class="m-title splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> What I Do </span>
+              </h2>
+              <div class="m-subtitle splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> my <b>Services</b> </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="v-line v-line-right">
+          <div class="container">
+
+            <div class="swiper-container js-services scrolla-element-anim-1 scroll-animate" data-animate="active">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="services-item">
+                    <div class="lui-subtitle">
+                      <span> 1 </span>
+                    </div>
+                    <div class="icon"></div>
+                    <h5 class="lui-title">
+                      <span> Google Ads</span>
+                    </h5>
+                    <div class="lui-text">
+                      <div> Drive growth and revenue with targeted Google Ads. Expert management, optimization, and
+                        reporting. Maximise ROI and get results.</div>
+                    </div>
+                    <!-- <a href="#pricing-section" class="lnk"> See Pricing </a> -->
+                    <div class="image" style="background-image: url(/assets/images/pat-2.png);"></div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="services-item">
+                    <div class="lui-subtitle">
+                      <span> 2 </span>
+                    </div>
+                    <div class="icon"></div>
+                    <h5 class="lui-title">
+                      <span> Social Media Marketing</span>
+                    </h5>
+                    <div class="lui-text">
+                      <div>
+                        <p>Reach and engage your target audience on social media. Expert strategy, content creation, and
+                          ad management. Drive growth and results today.
+                        </p>
+                      </div>
+                    </div>
+                    <!-- <a href="#pricing-section" class="lnk"> See Pricing </a> -->
+                    <div class="image" style="background-image: url(/assets/images/pat-2.png);"></div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="services-item">
+                    <div class="lui-subtitle">
+                      <span> 3 </span>
+                    </div>
+                    <div class="icon"></div>
+                    <h5 class="lui-title">
+                      <span> Lead Generation </span>
+                    </h5>
+                    <div class="lui-text">
+                      <div> Drive qualified leads to your business with expert ad targeting and optimization. Maximize
+                        ROI and grow your customer base. </div>
+                    </div>
+                    <!-- <a href="#pricing-section" class="lnk"> See Pricing </a> -->
+                    <div class="image" style="background-image: url(/assets/images/pat-2.png);"></div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="services-item">
+                    <div class="lui-subtitle">
+                      <span> 4 </span>
+                    </div>
+                    <div class="icon"></div>
+                    <h5 class="lui-title">
+                      <span> Ecommerce Marketing </span>
+                    </h5>
+                    <div class="lui-text">
+                      <div> Drive more sales and revenue for your eCommerce business with targeted ads. Expert
+                        targeting, ad creation, and optimization. </div>
+                    </div>
+                    <!-- <a href="#pricing-section" class="lnk"> See Pricing </a> -->
+                    <div class="image" style="background-image: url(/assets/images/pat-2.png);"></div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="services-item">
+                    <div class="lui-subtitle">
+                      <span> 5 </span>
+                    </div>
+                    <div class="icon"></div>
+                    <h5 class="lui-title">
+                      <span> Content Marketing </span>
+                    </h5>
+                    <div class="lui-text">
+                      <div>
+                        <p>Engage your audience and drive traffic with high-quality content. Expert strategy, creation,
+                          and promotion.</p>
+                      </div>
+                    </div>
+                    <!-- <a href="#pricing-section" class="lnk"> See Pricing </a> -->
+                    <div class="image" style="background-image: url(/assets/images/pat-2.png);"></div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="services-item">
+                    <div class="lui-subtitle">
+                      <span> 6 </span>
+                    </div>
+                    <div class="icon"></div>
+                    <h5 class="lui-title">
+                      <span> SEO </span>
+                    </h5>
+                    <div class="lui-text">
+                      <div>
+                        <p>Get found by your target audience on search engines. Expert optimization, keyword research,
+                          and reporting.</p>
+                      </div>
+                    </div>
+                    <!-- <a href="#pricing-section" class="lnk"> See Pricing </a> -->
+                    <div class="image" style="background-image: url(/assets/images/pat-2.png);"></div>
+                  </div>
+                </div>
+
+                <div class="swiper-slide">
+                  <div class="services-item">
+                    <div class="lui-subtitle">
+                      <span> 7 </span>
+                    </div>
+                    <div class="icon"></div>
+                    <h5 class="lui-title">
+                      <span> Programmatic Media Buying</span>
+                    </h5>
+                    <div class="lui-text">
+                      <div>
+                        <p>Specializing in data-driven programmatic media buying, optimizing ad placements for maximum
+                          reach, engagement, and ROI across platforms.</p>
+                      </div>
+                    </div>
+                    <div class="image" style="background-image: url(/assets/images/pat-2.png);"></div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+
+            <div class="lui-bgtitle">
+              <span> Services </span>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+</BaseLayout>

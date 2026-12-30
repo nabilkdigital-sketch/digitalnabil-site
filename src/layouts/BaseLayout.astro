@@ -1,0 +1,575 @@
+---
+import { CLIENT_COUNT_LABEL, EXPERIENCE_LABEL } from '../data/siteStats';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  author?: string;
+  bodyClass?: string;
+  /** true on the home page, where menu links stay as #section */
+  isHome?: boolean;
+  resumeLabel?: string;
+  googleFonts?: boolean;
+  caveat?: boolean;
+  adbinsCredit?: boolean;
+}
+
+const {
+  title = 'Muhammed Nabil — Performance Marketing Manager | Google Ads, Meta Ads & GA4',
+  description = `Muhammed Nabil is a Performance Marketing Manager in Kozhikode, Kerala, India, with ${EXPERIENCE_LABEL} years of experience managing ${CLIENT_COUNT_LABEL} client campaigns across Google Ads, Meta Ads, GA4, and conversion tracking focused on ROAS and measurable growth.`,
+  canonical = `https://digitalnabil.com${Astro.url.pathname}`,
+  ogImage = 'https://digitalnabil.com/assets/images/nabil-logo.png',
+  author = 'Muhammed Nabil',
+  bodyClass = 'home light-skin',
+  isHome = false,
+  resumeLabel = 'Resume',
+  googleFonts = false,
+  caveat = false,
+  adbinsCredit = false,
+} = Astro.props;
+
+const nav = isHome ? '' : '/';
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammed Nabil",
+  "alternateName": "Digital Nabil",
+  "url": "https://digitalnabil.com/",
+  "image": "https://digitalnabil.com/assets/images/nabil-logo.png",
+  "jobTitle": "Performance Marketing Manager",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kozhikode",
+    "addressRegion": "Kerala",
+    "addressCountry": "IN"
+  },
+  "email": "mailto:info@digitalnabil.com",
+  "sameAs": [
+    "https://www.linkedin.com/in/muhammed-nabil-digital/",
+    "https://www.facebook.com/mnabil.kalathummarath",
+    "https://www.instagram.com/n_a_b_u__/"
+  ],
+  "knowsAbout": [
+    "Performance Marketing",
+    "Google Ads",
+    "Meta Ads",
+    "Google Analytics 4",
+    "Conversion Tracking",
+    "Google Tag Manager",
+    "ROAS Optimization"
+  ]
+};
+---
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content={author}>
+  <meta name="google-site-verification" content="lYIdhlA18RCOm4ZCQmSlmdnRL3kVSlVcVozKalHDSGg" />
+  <meta name="facebook-domain-verification" content="c1tr8kenlxwalunnc4wujds5xx34vp" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <!-- Structured Data (AI & Search Engines) -->
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+<script is:inline define:vars={{ canonicalUrl: canonical, clientCountLabel: CLIENT_COUNT_LABEL, experienceLabel: EXPERIENCE_LABEL }}>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'page_context',
+    page_path: new URL(canonicalUrl).pathname,
+    client_count: clientCountLabel,
+    experience_years: experienceLabel,
+  });
+</script>
+
+  <!-- Google Tag Manager -->
+  <script is:inline>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-MFXZ67L');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Fonts -->
+  {googleFonts && (
+    <Fragment>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Jost%3A0%2C100%3B0%2C200%3B0%2C300%3B0%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B0%2C800%3B0%2C900%3B1%2C100%3B1%2C200%3B1%2C300%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700%3B1%2C800%3B1%2C900%7CCaveat%3A400%3B500%3B600%3B700&#038;display=swap" type="text/css" media="all" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CRoboto+Slab%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic&#038;display=auto" type="text/css" media="all" />
+    </Fragment>
+  )}
+
+  <!-- CSS STYLES -->
+  <link rel="stylesheet" href="/assets/css/vendors/bootstrap.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/assets/fonts/font-awesome/css/font-awesome.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/assets/css/vendors/magnific-popup.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/assets/css/vendors/splitting.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/assets/css/vendors/swiper.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/assets/css/vendors/animate.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/assets/css/style.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/assets/css/dark.css" type="text/css" media="all">
+
+ <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+
+  {caveat && (
+    <style is:inline>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+  </style>
+  )}
+</head>
+
+<body class={bodyClass}>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MFXZ67L" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <div class="container-page">
+
+    <!-- Preloader -->
+    <div class="preloader">
+      <div class="centrize full-width">
+        <div class="vertical-center">
+          <div class="spinner-logo">
+            <img src="/assets/images/nabil-logo.png" alt="Nabil - Personal Portfolio">
+            <div class="spinner-dot"></div>
+            <div class="spinner spinner-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header__builder">
+        <div class="row">
+          <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+
+            <!-- logo -->
+            <div class="logo">
+              <a href="/">
+                <img width="228" height="38" src="/assets/images/nabil-logo.png"
+                  alt="nabil digital marketer Calicut - personal Portfolio">
+              </a>
+            </div>
+
+          </div>
+          <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 align-right">
+
+            <!-- switcher btn -->
+            <a href="#" class="switcher-btn">
+              <span class="sw-before">
+                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23">
+                  <path id="Dark_Theme" data-name="Dark Theme" fill="#000"
+                    d="M1759.46,111.076a0.819,0.819,0,0,0-.68.147,8.553,8.553,0,0,1-2.62,1.537,8.167,8.167,0,0,1-2.96.531,8.655,8.655,0,0,1-8.65-8.682,9.247,9.247,0,0,1,.47-2.864,8.038,8.038,0,0,1,1.42-2.54,0.764,0.764,0,0,0-.12-1.063,0.813,0.813,0,0,0-.68-0.148,11.856,11.856,0,0,0-6.23,4.193,11.724,11.724,0,0,0,1,15.387,11.63,11.63,0,0,0,19.55-5.553A0.707,0.707,0,0,0,1759.46,111.076Zm-4.5,6.172a10.137,10.137,0,0,1-14.29-14.145,10.245,10.245,0,0,1,3.38-2.836c-0.14.327-.29,0.651-0.41,1.006a9.908,9.908,0,0,0-.56,3.365,10.162,10.162,0,0,0,10.15,10.189,9.776,9.776,0,0,0,3.49-.62,11.659,11.659,0,0,0,1.12-.473A10.858,10.858,0,0,1,1754.96,117.248Z"
+                    transform="translate(-1737 -98)" />
+                </svg>
+              </span>
+              <span class="sw-after">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22.22" height="22.313" viewBox="0 0 22.22 22.313">
+                  <path id="Light_Theme" data-name="Light Theme" fill="#fff"
+                    d="M1752.49,105.511a5.589,5.589,0,0,0-3.94-1.655,5.466,5.466,0,0,0-3.94,1.655,5.61,5.61,0,0,0,3.94,9.566,5.473,5.473,0,0,0,3.94-1.653,5.643,5.643,0,0,0,1.65-3.957A5.516,5.516,0,0,0,1752.49,105.511Zm-1.06,6.85a4.1,4.1,0,0,1-5.76,0,4.164,4.164,0,0,1,0-5.788A4.083,4.083,0,0,1,1751.43,112.361Zm7.47-3.662h-2.27a0.768,0.768,0,0,0,0,1.536h2.27A0.768,0.768,0,0,0,1758.9,108.7Zm-10.35,8.12a0.777,0.777,0,0,0-.76.769v2.274a0.777,0.777,0,0,0,.76.767,0.786,0.786,0,0,0,.77-0.767v-2.274A0.786,0.786,0,0,0,1748.55,116.819Zm7.85-.531-1.62-1.624a0.745,0.745,0,0,0-1.06,0,0.758,0.758,0,0,0,0,1.063l1.62,1.625a0.747,0.747,0,0,0,1.06,0A0.759,0.759,0,0,0,1756.4,116.288ZM1748.55,98.3a0.777,0.777,0,0,0-.76.768v2.273a0.778,0.778,0,0,0,.76.768,0.787,0.787,0,0,0,.77-0.768V99.073A0.786,0.786,0,0,0,1748.55,98.3Zm7.88,3.278a0.744,0.744,0,0,0-1.06,0l-1.62,1.624a0.758,0.758,0,0,0,0,1.063,0.745,0.745,0,0,0,1.06,0l1.62-1.624A0.758,0.758,0,0,0,1756.43,101.583Zm-15.96,7.116h-2.26a0.78,0.78,0,0,0-.77.768,0.76,0.76,0,0,0,.77.768h2.26A0.768,0.768,0,0,0,1740.47,108.7Zm2.88,5.965a0.745,0.745,0,0,0-1.06,0l-1.62,1.624a0.759,0.759,0,0,0,0,1.064,0.747,0.747,0,0,0,1.06,0l1.62-1.625A0.758,0.758,0,0,0,1743.35,114.664Zm0-11.457-1.62-1.624a0.744,0.744,0,0,0-1.06,0,0.758,0.758,0,0,0,0,1.063l1.62,1.624a0.745,0.745,0,0,0,1.06,0A0.758,0.758,0,0,0,1743.35,103.207Z"
+                    transform="translate(-1737.44 -98.313)" />
+                </svg>
+              </span>
+            </a>
+
+            <!-- menu btn -->
+            <a href="#" class="menu-btn">
+              <span></span>
+              <span></span>
+            </a>
+
+            <!-- Menu Full Overlay -->
+            <div class="menu-full-overlay">
+              <div class="menu-full-container">
+                <div class="container">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+
+                      <!-- menu full -->
+                      <div class="menu-full">
+                        <ul class="menu-full">
+                          <li class="menu-item">
+                            <a class="splitting-text-anim-2" data-splitting="chars" href="/">Home</a>
+                          </li>
+                          <li class="menu-item">
+  <a class="splitting-text-anim-2" data-splitting="chars" href="/about">About</a>
+</li>
+
+                          <li class="menu-item">
+                            <a class="splitting-text-anim-2" data-splitting="chars" href={`${nav}#works-section`}>Portfolio</a>
+                          </li>
+                          <li class="menu-item">
+                            <a class="splitting-text-anim-2" data-splitting="chars" href={`${nav}#skills-section`}>Skills</a>
+                          </li>
+                          <li class="menu-item">
+                            <a class="splitting-text-anim-2" data-splitting="chars" href={`${nav}#resume-section`}>{resumeLabel}</a>
+                          </li>
+                          <li class="menu-item">
+                            <a class="splitting-text-anim-2" data-splitting="chars"
+                              href={`${nav}#certification-section`}>Certification</a>
+                          </li>
+                          <li class="menu-item">
+                            <a class="splitting-text-anim-2" data-splitting="chars" href={`${nav}#services-section`}>What I
+                              Do</a>
+                          </li>
+
+                          <li class="menu-item">
+                            <a class="splitting-text-anim-2" data-splitting="chars" href={`${nav}#contact-section`}>Contact</a>
+                          </li>
+                          <!-- <li class="menu-item">
+														<a class="splitting-text-anim-2" data-splitting="chars" href="#pricing-section">Pricing</a>
+													</li> -->
+                          <!-- <li class="menu-item">
+														<a class="splitting-text-anim-2" data-splitting="chars" href="#blog-section">Blog</a>
+													</li> -->
+
+                          <!-- <li class="menu-item menu-item-has-children has-children">
+														<a class="splitting-text-anim-2" data-splitting="chars">Pages</a>
+														<ul class="sub-menu">
+															<li class="menu-item">
+																<a class="splitting-text-anim-1" data-splitting="chars" href="works-list.html">Works (List)</a>
+															</li>
+															<li class="menu-item">
+																<a class="splitting-text-anim-1" data-splitting="chars" href="works.html">Works (Grid)</a>
+															</li>
+															<li class="menu-item">
+																<a class="splitting-text-anim-1" data-splitting="chars" href="/clients">All Clients</a>
+															</li>
+															<li class="menu-item">
+																<a class=" splitting-text-anim-1" data-splitting="chars" href="blog.html">Blog</a>
+															</li>
+															<li class="menu-item">
+																<a class="splitting-text-anim-1" data-splitting="chars" href="blog-single.html">Single Post</a>
+															</li>
+														</ul>
+													</li> -->
+                        </ul>
+                      </div>
+
+
+
+                      <!-- social -->
+                      <div class="menu-social-links">
+                        <a href="https://www.linkedin.com/in/muhammed-nabil-digital/" target="_blank" rel="noopener noreferrer"
+                          class="scrolla-element-anim-1" title="LinkedIn">
+                          <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.facebook.com/mnabil.kalathummarath" target="_blank" rel="noopener noreferrer"
+                          class="scrolla-element-anim-1" title="Facebook">
+                          <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/n_a_b_u__/" target="_blank" rel="noopener noreferrer" class="scrolla-element-anim-1"
+                          title="Instagram">
+                          <i class="fab fa-instagram"></i>
+                        </a>
+                      </div>
+
+                      <div class="v-line-block"><span></span></div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-overlay"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Wrapper -->
+    <div class="wrapper">
+
+      <slot />
+
+      <!-- Section - Contacts -->
+      <section class="lui-section lui-gradient-center " id="contact-section">
+
+        <!-- Heading -->
+        <div class="lui-heading">
+          <div class="container">
+
+            <div class="m-titles align-center">
+              <h2 class="m-title splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> Contact Me </span>
+              </h2>
+              <div class="m-subtitle splitting-text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                <span> Let’s <b>Talk About Ideas</b>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="lui-contacts v-line v-line-left">
+          <div class="container">
+
+            <div class="row">
+              <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+
+                <div class="numbers-items">
+                  <!-- <div class="numbers-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <div class="icon">
+                      <i aria-hidden="true" class="far fa-map"></i>
+                    </div>
+                    <div class="title">
+                      <span> Address </span>
+                    </div>
+                    <div class="lui-text">
+                      <span> North Tower, Toronto, Canada </span>
+                    </div>
+                  </div> -->
+                  <!-- <div class="numbers-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <div class="icon">
+                      <i aria-hidden="true" class="far fa-user"></i>
+                    </div>
+                    <div class="title">
+                      <span> Freelance </span>
+                    </div>
+                    <div class="lui-text">
+                      <span> Available Right Now </span>
+                    </div>
+                  </div> -->
+                  <div class="numbers-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <div class="icon">
+                      <i aria-hidden="true" class="far fa-envelope"></i>
+                    </div>
+                    <div class="title">
+                      <span> Email </span>
+                    </div>
+                    <div class="lui-text">
+                      <span> <a
+  href="mailto:info@digitalnabil.com?subject=Performance%20Marketing%20Inquiry"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="contact-links"
+>info@digitalnabil.com</a>
+
+                      </span>
+                    </div>
+                  </div>
+
+
+                </div>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+
+                <div class="numbers-items">
+
+
+                  <div class="numbers-item scrolla-element-anim-1 scroll-animate" data-animate="active">
+                    <div class="icon">
+                      <i aria-hidden="true" class="far fa-address-book"></i>
+                    </div>
+                    <div class="title">
+                      <span> Whatsapp </span>
+                    </div>
+                    <div class="lui-text">
+                      <span><a
+  href="https://wa.me/919074784779?text=Hi%20Nabil%2C%20I%20saw%20your%20portfolio%20at%20digitalnabil.com%20and%20would%20like%20to%20discuss%20a%20project."
+  target="_blank"
+  rel="noopener noreferrer"
+  class="contact-links"
+>+91 9074784779</a>
+ </span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <!-- <div class="col-xs-12 col-sm-12 col-md-7 col-lg-7">
+
+                <div class="contacts-form scrolla-element-anim-1 scroll-animate" data-animate="active">
+                  <div class="bg-img" style="background-image: url(/assets/images/pat-1.png);"></div>
+                  <div class="contacts-form">
+                    <form id="cform" method="post">
+                      <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                          <div class="group">
+                            <label>
+                              Your Full Name <b>*</b>
+                              <input type="text" name="name" >
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                          <div class="group">
+                            <label>
+                              Your Email Address <b>*</b>
+                              <input type="email" name="email" >
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                          <div class="group">
+                            <label>
+                              Your Subject <b>*</b>
+                              <input type="text" name="subject" >
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                          <div class="group">
+                            <label>
+                              Your Message <b>*</b>
+                              <textarea name="message"></textarea>
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 align-right">
+                          <div class="terms-label">* Accept the terms and conditions.</div>
+                          <a href="#" class="btn" onclick="$('#cform').submit(); return false;">
+                            <span>Send Message</span>
+                          </a>
+                        </div>
+                      </div>
+                    </form>
+                    <div class="alert-success" style="display: none;">
+                      <p>Thanks, your message is sent successfully.</p>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div> -->
+          </div>
+
+          <div class="lui-bgtitle">
+            <span> Contact Me </span>
+          </div>
+
+        </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer__builder">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+
+
+
+          </div>
+          <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+
+            <div class="social-links scrolla-element-anim-1 scroll-animate" data-animate="active">
+              <a target="_blank" rel="nofollow" href="https://www.linkedin.com/in/muhammed-nabil-digital/">
+                <i aria-hidden="true" class="fab fa-linkedin"></i>
+              </a>
+              <a target="_blank" rel="nofollow" href="https://www.facebook.com/mnabil.kalathummarath">
+                <i aria-hidden="true" class="fab fa-facebook"></i>
+              </a>
+              <a target="_blank" rel="nofollow" href="https://www.instagram.com/n_a_b_u__/">
+                <i aria-hidden="true" class="fab fa-instagram"></i>
+              </a>
+            </div>
+
+          </div>
+          <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+
+            <div class="copyright-text align-right scrolla-element-anim-1 scroll-animate" data-animate="active">
+  © {new Date().getFullYear()} Muhammed Nabil
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- cursor -->
+  <div class="cursor"></div>
+
+  <script is:inline src="/assets/js/jquery.min.js"></script>
+  <!-- <script is:inline src="/assets/js/jquery.validate.min.js"></script> -->
+  <script is:inline src="/assets/js/bootstrap.js"></script>
+  <script is:inline src="/assets/js/swiper.js"></script>
+  <script is:inline src="/assets/js/splitting.js"></script>
+  <script is:inline src="/assets/js/jarallax.min.js"></script>
+  <script is:inline src="/assets/js/magnific-popup.js"></script>
+  <script is:inline src="/assets/js/imagesloaded.pkgd.js"></script>
+  <script is:inline src="/assets/js/isotope.pkgd.js"></script>
+  <script is:inline src="/assets/js/jquery.scrolla.js"></script>
+  <script is:inline src="/assets/js/skrollr.js"></script>
+  <script is:inline src="/assets/js/jquery.cookie.js"></script>
+  <script is:inline src="/assets/js/common.js"></script>
+  <script is:inline>
+    document.querySelectorAll('.js-experience-years').forEach((el) => {
+      const startStr = el.getAttribute('data-start');
+      if (!startStr) return;
+      const start = new Date(startStr);
+      const now = new Date();
+      let years = now.getFullYear() - start.getFullYear();
+      const m = now.getMonth() - start.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < start.getDate())) years--;
+      el.textContent = `${Math.max(1, years)}+`;
+    });
+  </script>
+
+    <script is:inline>
+    document.querySelectorAll('.js-experience-years').forEach((el) => {
+      const startStr = el.getAttribute('data-start');
+      if (!startStr) return;
+      const start = new Date(startStr);
+      const now = new Date();
+      let years = now.getFullYear() - start.getFullYear();
+      const m = now.getMonth() - start.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < start.getDate())) years--;
+      el.textContent = `${Math.max(1, years)}+`;
+    });
+  </script>
+
+  <!-- Data Layer: Outbound CTA Click Tracking -->
+  <script is:inline>
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a || !a.href) return;
+      window.dataLayer = window.dataLayer || [];
+      if (a.href.indexOf('wa.me') !== -1) {
+        window.dataLayer.push({ event: 'cta_click', cta_name: 'whatsapp', cta_location: location.pathname });
+      } else if (a.href.indexOf('linkedin.com') !== -1) {
+        window.dataLayer.push({ event: 'cta_click', cta_name: 'linkedin', cta_location: location.pathname });
+      } else if (a.href.indexOf('mailto:') === 0) {
+        window.dataLayer.push({ event: 'cta_click', cta_name: 'email', cta_location: location.pathname });
+      }
+    });
+  </script>
+
+</body>
+
+</html>
